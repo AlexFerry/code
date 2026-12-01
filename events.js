@@ -9,14 +9,14 @@ addEventButton({
   for (let level = 1; level <= 7; level++) {
 
     netManager.send("act.act_mini_game_start_c2s", {
-      type: 4180,
+      act_type: 4180,
       chapter_id: level,
     });
 
     await sleep(800);
 
     netManager.send("act.act_mini_game_result_c2s", {
-      type: 4180,
+      act_type: 4180,
       chapter_id: level,
       result: 1,
     });
