@@ -1,25 +1,24 @@
-
 addEventButton({
   id: "evento-1",
   label: {
-    pt: "Desafio de Masmorras",
-    en: "Dungeon Challenge",
+    pt: "Residentes",
+    en: "Residents",
   },
   category: "cat_events",
 }, async function () {
-  for (let level = 1; level <= 50; level++) {
+  for (let level = 1; level <= 7; level++) {
 
-    netManager.send("dungeon.dungeon_battle_start_c2s", {
-      type: 16,
-      level: level,
+    netManager.send("act.act_mini_game_start_c2s", {
+      type: 4180,
+      chapter_id: level,
     });
 
     await sleep(800);
 
-    netManager.send("dungeon.dungeon_battle_result_c2s", {
-      type: 16,
-      dungeon_id: level,
-      result: 0,
+    netManager.send("act.act_mini_game_result_c2s", {
+      type: 4180,
+      chapter_id: level,
+      result: 1,
     });
 
     await sleep(1200);
