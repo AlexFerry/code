@@ -6,7 +6,7 @@ addEventButton({
   },
   category: "cat_events",
 }, async function () {
-  for (let level = 1; level <= 5; level++) {
+  for (let level = 1; level <= 4; level++) {
 
     netManager.send("act.act_mini_game_start_c2s", {
       act_type: 4185,
@@ -22,6 +22,17 @@ addEventButton({
       jump_cnt: 500,
       result: 1,
       rush_cnt: 50,
+    });
+
+    await sleep(800);
+
+    netManager.send("act.act_jump_result_c2s", {
+      act_type: 4185,
+      chapter_id: 5,
+      distance: 77923.654999999693,
+      jump_cnt: 5000,
+      result: 0,
+      rush_cnt: 500,
     });
 
     await sleep(1200);
