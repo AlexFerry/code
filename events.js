@@ -6,7 +6,7 @@ addEventButton({
   },
   category: "cat_events",
 }, async function () {
-  for (let level = 1; level <= 4; level++) {
+  for (let level = 1; level <= 5; level++) {
 
     netManager.send("act.act_mini_game_start_c2s", {
       act_type: 4185,
