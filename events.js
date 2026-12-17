@@ -1,24 +1,27 @@
 addEventButton({
   id: "evento-1",
   label: {
-    pt: "Residentes",
-    en: "Residents",
+    pt: "Salto Alvorada",
+    en: "Dawn Leap",
   },
   category: "cat_events",
 }, async function () {
-  for (let level = 1; level <= 7; level++) {
+  for (let level = 1; level <= 4; level++) {
 
     netManager.send("act.act_mini_game_start_c2s", {
-      act_type: 4180,
+      act_type: 4185,
       chapter_id: level,
     });
 
     await sleep(800);
 
-    netManager.send("act.act_mini_game_result_c2s", {
-      act_type: 4180,
+    netManager.send("act.act_jump_result_c2s", {
+      act_type: 4185,
       chapter_id: level,
+      distance: 50000,
+      jump_cnt: 500,
       result: 1,
+      rush_cnt: 50,
     });
 
     await sleep(1200);
