@@ -28,8 +28,6 @@ addEventButton({
   }
 });
 
-
-
 addEventButton({
   id: "evento-2",
   label: {
