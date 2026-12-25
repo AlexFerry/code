@@ -1,27 +1,25 @@
 addEventButton({
   id: "evento-1",
   label: {
-    pt: "Cruzada da Torre",
-    en: "Tower Crusade",
+    pt: "Livre de Preocupações",
+    en: "Worry-Free",
   },
   category: "cat_events",
 }, async function () {
   for (let level = 1; level <= 7; level++) {
 
-    netManager.send("palu.palu_boss_challenge_c2s", {
-      act_type: 4199,
-      boss_id: level,
+    netManager.send("act.act_mini_game_start_c2s", {
+      act_type: 224,
+      chapter_id: level,
     });
 
     await sleep(800);
 
-    netManager.send("act.act_jump_result_c2s", {
-      act_type: 4199,
-      boss_id: level,
-      ext: [],
-      manual_operators: 0,
-      operators: [],
-      result: 0,
+    netManager.send("act.act_mini_game_result_c2s", {
+      act_type: 224,
+      chapter_id: level,
+      ext: [0: {k: 0, v: 750, s: ''}],
+      result: 1,
     });
     
     await sleep(1200);
