@@ -18,7 +18,7 @@ addEventButton({
     netManager.send("act.act_mini_game_result_c2s", {
       act_type: 224,
       chapter_id: level,
-      ext: [0: {k: 0, v: 750, s: ''}],
+      ext: [{ k: 0, v: 750, s: "" }],,
       result: 1,
     });
     
